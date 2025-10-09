@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   AppBar,
   Avatar,
@@ -14,13 +14,26 @@ import {
 import { Logout } from "@mui/icons-material";
 import { useRouter } from "next/navigation";
 import { useThemeStore, useUserStore } from "@/lib/store";
-import { signOut } from "next-auth/react";
+import { signOut, useSession } from "next-auth/react";
 
 export default function Header() {
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
-  const { name, clearUser, loginType } = useUserStore((state) => state);
+  const { name, clearUser, loginType, setUser } = useUserStore(
+    (state) => state
+  );
   const { darkMode, toggleDarkMode } = useThemeStore((state) => state);
+  const { data: session } = useSession();
+
+  useEffect(() => {
+    if (session?.user) {
+      const { name, email } = session.user;
+      if (name && email) {
+        setUser(name, email, "google");
+        router.push("/");
+      }
+    }
+  }, [session, setUser, router]);
 
   const handleLogout = async () => {
     try {

@@ -1,27 +1,10 @@
 "use client";
 
-import { signIn, useSession } from "next-auth/react";
-import { useRouter } from "next/navigation";
-import { useUserStore } from "@/lib/store";
+import { signIn } from "next-auth/react";
 import { Button, Box } from "@mui/material";
 import GoogleIcon from "@mui/icons-material/Google";
-import { useEffect } from "react";
 
 export default function ButtonGoogleSignIn() {
-  const router = useRouter();
-  const { setUser } = useUserStore((state) => state);
-  const { data: session } = useSession();
-
-  useEffect(() => {
-    if (session?.user) {
-      const { name, email } = session.user;
-      if (name && email) {
-        setUser(name, email, "google");
-        router.push("/");
-      }
-    }
-  }, [session, setUser, router]);
-
   const handleGoogleLogin = async () => {
     try {
       const result = await signIn("google", { redirect: false });
