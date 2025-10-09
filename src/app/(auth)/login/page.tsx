@@ -13,9 +13,9 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
-import GoogleIcon from "@mui/icons-material/Google";
 import { useState } from "react";
 import { useUserStore } from "@/lib/store";
+import ButtonGoogleSignIn from "@/components/button-google-signin";
 
 const loginSchema = z.object({
   name: z.string().min(2, "Nama minimal 2 karakter"),
@@ -49,7 +49,7 @@ export default function LoginPage() {
       });
 
       if (res.ok) {
-        setUser(data.name, data.email);
+        setUser(data.name, data.email, "manual");
         router.push("/");
       }
     } catch (error) {
@@ -246,26 +246,7 @@ export default function LoginPage() {
           </Box>
 
           {/* Social Login */}
-          <Box sx={{ display: "flex", gap: 2, mb: 3 }}>
-            <Button
-              fullWidth
-              variant="outlined"
-              startIcon={<GoogleIcon />}
-              sx={{
-                py: 1,
-                borderRadius: 2,
-                textTransform: "none",
-                borderColor: "grey.300",
-                color: "text.primary",
-                "&:hover": {
-                  borderColor: "primary.main",
-                  bgcolor: "rgba(102, 126, 234, 0.04)",
-                },
-              }}
-            >
-              Google
-            </Button>
-          </Box>
+          <ButtonGoogleSignIn />
         </form>
       </Box>
     </Container>

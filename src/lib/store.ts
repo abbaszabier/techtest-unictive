@@ -4,7 +4,8 @@ import { persist } from "zustand/middleware";
 interface UserState {
   name: string;
   email: string;
-  setUser: (name: string, email: string) => void;
+  loginType: string;
+  setUser: (name: string, email: string, loginType: string) => void;
   clearUser: () => void;
 }
 
@@ -18,8 +19,9 @@ export const useUserStore = create<UserState>()(
     (set) => ({
       name: "",
       email: "",
-      setUser: (name, email) => set({ name, email }),
-      clearUser: () => set({ name: "", email: "" }),
+      loginType: "",
+      setUser: (name, email, loginType) => set({ name, email, loginType }),
+      clearUser: () => set({ name: "", email: "", loginType: "" }),
     }),
     { name: "user-storage" }
   )

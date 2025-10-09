@@ -14,17 +14,22 @@ import {
 import { Logout } from "@mui/icons-material";
 import { useRouter } from "next/navigation";
 import { useThemeStore, useUserStore } from "@/lib/store";
+import { signOut } from "next-auth/react";
 
 export default function Header() {
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
-  const { name, clearUser } = useUserStore((state) => state);
+  const { name, clearUser, loginType } = useUserStore((state) => state);
   const { darkMode, toggleDarkMode } = useThemeStore((state) => state);
 
   const handleLogout = async () => {
     try {
       setIsLoading(true);
-      await fetch("/api/logout", { method: "POST" });
+      if (loginType === "google") {
+        await signOut({ redirect: false });
+      } else {
+        await fetch("/api/logout", { method: "POST" });
+      }
       router.push("/login");
       clearUser();
     } catch (error) {

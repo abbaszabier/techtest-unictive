@@ -2,6 +2,7 @@
 
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v15-appRouter";
 import { CssBaseline, ThemeProvider, createTheme } from "@mui/material";
+import { SessionProvider } from "next-auth/react";
 import React from "react";
 import { useThemeStore } from "@/lib/store";
 
@@ -30,7 +31,7 @@ export function MuiProvider({ children }: { children: React.ReactNode }) {
     <AppRouterCacheProvider>
       <ThemeProvider theme={darkMode ? darkTheme : lightTheme}>
         <CssBaseline />
-        {children}
+        <SessionProvider>{children}</SessionProvider>
       </ThemeProvider>
     </AppRouterCacheProvider>
   );

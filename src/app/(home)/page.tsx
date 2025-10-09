@@ -119,6 +119,7 @@ export default function HomePage() {
           slidesToShow={4}
           slidesToScroll={1}
           autoplay
+          lazyLoad="ondemand"
           responsive={[
             {
               breakpoint: 1024,
