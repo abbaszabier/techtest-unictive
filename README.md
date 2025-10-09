@@ -1,3 +1,7 @@
+# ⚙️ Demo App
+
+Link Demo: https://techtest-unictive.vercel.app/
+
 # 🛍️ Next.js Product List App
 
 A modern web application built with **Next.js**, featuring user authentication via **OAuth (Google Login)**, state management with **Zustand**, and form validation using **Zod**.  
