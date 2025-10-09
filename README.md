@@ -1,6 +1,6 @@
 # 🛍️ Next.js Product List App
 
-A modern and responsive e-commerce web application built with **Next.js**, featuring user authentication via **OAuth (Google Login)**, state management with **Zustand**, and form validation using **Zod**.  
+A modern web application built with **Next.js**, featuring user authentication via **OAuth (Google Login)**, state management with **Zustand**, and form validation using **Zod**.  
 The UI is designed with **Material UI** and enhanced with **Slick Carousel** for smooth product image sliding.
 
 ---
