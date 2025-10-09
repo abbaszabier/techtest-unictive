@@ -15,6 +15,7 @@ import {
 } from "@mui/material";
 import GoogleIcon from "@mui/icons-material/Google";
 import { useState } from "react";
+import { useUserStore } from "@/lib/store";
 
 const loginSchema = z.object({
   name: z.string().min(2, "Nama minimal 2 karakter"),
@@ -28,6 +29,7 @@ export default function LoginPage() {
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
+  const { setUser } = useUserStore((state) => state);
 
   const {
     register,
@@ -47,6 +49,7 @@ export default function LoginPage() {
       });
 
       if (res.ok) {
+        setUser(data.name, data.email);
         router.push("/");
       }
     } catch (error) {
@@ -72,7 +75,6 @@ export default function LoginPage() {
       <Box
         sx={{
           p: 4,
-          background: "rgba(255, 255, 255, 0.95)",
           backdropFilter: "blur(10px)",
           borderRadius: 4,
           boxShadow: "0 20px 40px rgba(0, 0, 0, 0.1)",
