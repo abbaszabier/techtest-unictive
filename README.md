@@ -1,3 +1,37 @@
+# 🛍️ Next.js E-Commerce App
+
+A modern and responsive e-commerce web application built with **Next.js**, featuring user authentication via **OAuth (Google Login)**, state management with **Zustand**, and form validation using **Zod**.  
+The UI is designed with **Material UI** and enhanced with **Slick Carousel** for smooth product image sliding.
+
+---
+
+## 🚀 Tech Stack
+
+| Category             | Technology                                                                |
+| -------------------- | ------------------------------------------------------------------------- |
+| **Framework**        | [Next.js 15+](https://nextjs.org/)                                        |
+| **Language**         | [TypeScript](https://www.typescriptlang.org/)                             |
+| **UI Library**       | [Material UI (MUI)](https://mui.com/)                                     |
+| **State Management** | [Zustand](https://github.com/pmndrs/zustand)                              |
+| **Form Validation**  | [Zod](https://zod.dev/)                                                   |
+| **Authentication**   | [OAuth (Google)](https://developers.google.com/identity/protocols/oauth2) |
+| **Carousel**         | [Slick Carousel](https://react-slick.neostack.com/)                       |
+
+---
+
+## ✨ Features
+
+- 🔐 **Google OAuth Login**
+- 📦 **Product Listing** using public API (DummyJSON)
+- 🧾 **Product Detail Page**
+- 🌀 **Image Slider** with Slick Carousel
+- 🧠 **Global State** with Zustand
+- ✅ **Form Validation** powered by Zod
+- 🎨 **Responsive UI** built with Material UI
+- ⚙️ **JWT Middleware Validation** for protected routes
+
+---
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
