@@ -63,12 +63,10 @@ interface ProductDetail {
   thumbnail: string;
 }
 
-export default async function ProductDetailPage({
-  params,
-}: {
-  params: { id: string };
+export default async function ProductDetailPage(props: {
+  params: Promise<{ id: string }>;
 }) {
-  const { id } = await params;
+  const { id } = await props.params;
   const res = await fetch(`https://dummyjson.com/products/${id}`);
   const product: ProductDetail = await res.json();
 
